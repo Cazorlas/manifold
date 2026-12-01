@@ -18,8 +18,18 @@ include_directories(
   ${CMAKE_CURRENT_SOURCE_DIR}/../../include
 )
 
+option(MANIFOLD_PAPER_SHARED_CAPI "Build the C API shared with a static core" OFF)
+if(MANIFOLD_PAPER_SHARED_CAPI)
+  get_target_property(MANIFOLD_CORE_TYPE manifold TYPE)
+  if(NOT MANIFOLD_CORE_TYPE STREQUAL "STATIC_LIBRARY")
+    message(FATAL_ERROR "MANIFOLD_PAPER_SHARED_CAPI requires a static manifold core")
+  endif()
+  set(MANIFOLD_CAPI_TYPE SHARED)
+endif()
+
 add_library(
   manifoldc
+  ${MANIFOLD_CAPI_TYPE}
   manifoldc.cpp
   conv.cpp
   box.cpp
