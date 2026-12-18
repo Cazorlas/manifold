@@ -14,7 +14,8 @@
 
 #pragma once
 #include <array>
-#include <cstdint>  // uint32_t, uint64_t
+#include <cstdint>
+#include <istream>  // std::istream: libc++ 20 no longer pulls it in  // uint32_t, uint64_t
 #include <functional>
 #include <memory>  // needed for shared_ptr
 #include <mutex>

@@ -15,6 +15,7 @@
 #pragma once
 
 #include <cstdint>
+#include <istream>  // std::istream: libc++ 20 no longer pulls it in
 #include <type_traits>
 #include <vector>
 
